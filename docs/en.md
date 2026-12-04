@@ -1,20 +1,31 @@
 # Spritmonitor
 
-Carnet de consommation
+Fuel log for Gladys: consumption, distance driven and fuel bought, per vehicle.
 
 ## Installation
 
 1. In Gladys, open **Integrations**, then the external integrations store.
 2. Search for **Spritmonitor** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
+3. Wait for the container to start, then open its **Configuration** tab.
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+The integration reads your [Spritmonitor](https://www.spritmonitor.de) account (cloud service, available worldwide). You need two values:
+
+- an **Application-Id**: an app token you [request from Spritmonitor](https://www.spritmonitor.de/en/request_apptoken.html);
+- your personal **Bearer token**, from your Spritmonitor account.
+
+Both are stored as secrets. The refresh interval is one hour by default. Click **Test the connection**, then open the Discovery tab and add your vehicles.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Each vehicle becomes a device with three sensors, with history: average consumption (in the unit of your Spritmonitor account), distance driven (km) and fuel bought (L). The values change when you record a fueling on Spritmonitor.
+
+## Scenes and dashboards
+
+- **Trigger** _Fueling recorded_: fires when the fuel total of a vehicle grows. Filter on a vehicle; variables: vehicle name, fuel added, average consumption.
+- **Scene action** _Refresh Spritmonitor data_: reads the account again; output: the number of vehicles read.
+- **Widget** _Vehicles_: consumption and distance of each vehicle, with a refresh button.
 
 ## Help
 

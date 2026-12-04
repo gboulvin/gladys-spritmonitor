@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0f5132"/>
+  <rect y="400" width="800" height="134" fill="#0b3d26"/>
+  <g transform="translate(400 190)">
+    <rect x="-60" y="-90" width="100" height="160" rx="12" fill="#ffc107"/>
+    <rect x="-42" y="-72" width="64" height="44" rx="6" fill="#0f5132"/>
+    <path d="M40 -60 h22 a14 14 0 0 1 14 14 v70 a10 10 0 0 0 20 0 v-60 l-18 -22" fill="none" stroke="#ffc107" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-80" y="70" width="140" height="14" rx="4" fill="#ffc107"/>
+    <path d="M-10 -10 q-14 20 0 32 q14 -12 0 -32z" fill="#0f5132"/>
+  </g>
+  <text x="400" y="360" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="84" font-weight="700" fill="#ffffff">Spritmonitor</text>
+  <text x="400" y="460" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" fill="#d1e7dd">Fuel log · Carnet de consommation</text>
+</svg>

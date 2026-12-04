@@ -3,177 +3,242 @@
   "type": "device",
   "name": "Spritmonitor",
   "description": {
-    "en": "Carnet de consommation",
-    "fr": "Intégration Spritmonitor pour Gladys Assistant.",
-    "de": "Spritmonitor-Integration für Gladys Assistant.",
-    "es": "Integración de Spritmonitor para Gladys Assistant."
+    "en": "Fuel log: consumption, distance and fuel of your Spritmonitor vehicles",
+    "fr": "Carnet de conso : consommation, distance et carburant de vos véhicules Spritmonitor",
+    "de": "Tankbuch: Verbrauch, Strecke und Kraftstoff Ihrer Spritmonitor-Fahrzeuge",
+    "es": "Cuaderno de consumo: consumo, distancia y combustible de sus vehículos Spritmonitor"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-spritmonitor:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-spritmonitor/main/cover.png",
   "categories": ["vehicles"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Request an app token from Spritmonitor (Application-Id), then copy your personal Bearer token from your Spritmonitor account.",
+        "fr": "Demandez un jeton d'application à Spritmonitor (Application-Id), puis copiez votre jeton Bearer personnel depuis votre compte Spritmonitor.",
+        "de": "Fordern Sie bei Spritmonitor ein App-Token an (Application-Id) und kopieren Sie Ihr persönliches Bearer-Token aus Ihrem Spritmonitor-Konto.",
+        "es": "Solicite un token de aplicación a Spritmonitor (Application-Id) y copie su token Bearer personal desde su cuenta de Spritmonitor."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.spritmonitor.de/en/request_apptoken.html",
+          "label": {
+            "en": "Request an app token",
+            "fr": "Demander un jeton d'application",
+            "de": "App-Token anfordern",
+            "es": "Solicitar un token de aplicación"
+          }
+        },
+        {
+          "url": "https://api.spritmonitor.de/doc",
+          "label": {
+            "en": "Spritmonitor API",
+            "fr": "API Spritmonitor",
+            "de": "Spritmonitor-API",
+            "es": "API de Spritmonitor"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "bearer_token",
+      "type": "secret",
+      "label": {
+        "en": "Bearer token",
+        "fr": "Jeton Bearer",
+        "de": "Bearer-Token",
+        "es": "Token Bearer"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "description": {
+        "en": "Personal token of your Spritmonitor account.",
+        "fr": "Jeton personnel de votre compte Spritmonitor.",
+        "de": "Persönliches Token Ihres Spritmonitor-Kontos.",
+        "es": "Token personal de su cuenta de Spritmonitor."
+      },
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "Paste your token",
+        "fr": "Collez votre jeton",
+        "de": "Token einfügen",
+        "es": "Pegue su token"
+      }
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "app_id",
+      "type": "secret",
+      "label": {
+        "en": "Application-Id",
+        "fr": "Application-Id",
+        "de": "Application-Id",
+        "es": "Application-Id"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "description": {
+        "en": "App token requested from Spritmonitor.",
+        "fr": "Jeton d'application demandé à Spritmonitor.",
+        "de": "Bei Spritmonitor angefordertes App-Token.",
+        "es": "Token de aplicación solicitado a Spritmonitor."
+      },
       "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "placeholder": {
+        "en": "Paste the Application-Id",
+        "fr": "Collez l'Application-Id",
+        "de": "Application-Id einfügen",
+        "es": "Pegue el Application-Id"
+      }
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the account is read, in seconds (one hour by default).",
+        "fr": "Fréquence de lecture du compte, en secondes (une heure par défaut).",
+        "de": "Wie oft das Konto gelesen wird, in Sekunden (standardmäßig eine Stunde).",
+        "es": "Frecuencia de lectura de la cuenta, en segundos (una hora por defecto)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 3600,
+      "min": 300,
+      "max": 86400
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "fueling_recorded",
+      "label": {
+        "en": "Fueling recorded",
+        "fr": "Plein enregistré",
+        "de": "Tankvorgang erfasst",
+        "es": "Repostaje registrado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A new fueling appeared in the Spritmonitor log of a vehicle.",
+        "fr": "Un nouveau plein est apparu dans le carnet Spritmonitor d’un véhicule.",
+        "de": "Ein neuer Tankvorgang erschien im Spritmonitor-Tankbuch eines Fahrzeugs.",
+        "es": "Apareció un nuevo repostaje en el cuaderno Spritmonitor de un vehículo."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Vehicle",
+            "fr": "Véhicule",
+            "de": "Fahrzeug",
+            "es": "Vehículo"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "vehicle",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Vehicle name",
+            "fr": "Nom du véhicule",
+            "de": "Fahrzeugname",
+            "es": "Nombre del vehículo"
+          }
+        },
+        {
+          "key": "quantity_added",
+          "type": "number",
+          "label": {
+            "en": "Fuel added (L)",
+            "fr": "Carburant ajouté (L)",
+            "de": "Getankte Menge (L)",
+            "es": "Combustible añadido (L)"
+          }
+        },
+        {
+          "key": "consumption",
+          "type": "number",
+          "label": {
+            "en": "Average consumption",
+            "fr": "Consommation moyenne",
+            "de": "Durchschnittsverbrauch",
+            "es": "Consumo medio"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_vehicles",
+      "label": {
+        "en": "Refresh Spritmonitor data",
+        "fr": "Actualiser les données Spritmonitor",
+        "de": "Spritmonitor-Daten aktualisieren",
+        "es": "Actualizar datos de Spritmonitor"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the account again and update the vehicle sensors.",
+        "fr": "Relit le compte et met à jour les capteurs des véhicules.",
+        "de": "Liest das Konto erneut und aktualisiert die Fahrzeugsensoren.",
+        "es": "Vuelve a leer la cuenta y actualiza los sensores de los vehículos."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "vehicles",
+          "type": "number",
+          "label": {
+            "en": "Vehicles read",
+            "fr": "Véhicules lus",
+            "de": "Gelesene Fahrzeuge",
+            "es": "Vehículos leídos"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "vehicles_overview",
+      "label": {
+        "en": "Vehicles",
+        "fr": "Véhicules",
+        "de": "Fahrzeuge",
+        "es": "Vehículos"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Average consumption and distance of each vehicle, with a refresh button.",
+        "fr": "Consommation moyenne et distance de chaque véhicule, avec un bouton actualiser.",
+        "de": "Durchschnittsverbrauch und Strecke jedes Fahrzeugs, mit Aktualisieren-Schaltfläche.",
+        "es": "Consumo medio y distancia de cada vehículo, con botón de actualizar."
+      },
+      "icon": "truck",
+      "action_timeout_seconds": 30
     }
   ]
 }
