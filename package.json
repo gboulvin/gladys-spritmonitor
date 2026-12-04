@@ -1,6 +1,6 @@
 {
   "name": "gladys-spritmonitor",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Spritmonitor integration for Gladys Assistant: fuel and consumption log of your vehicles.",
   "type": "module",
