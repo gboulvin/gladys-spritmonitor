@@ -12,6 +12,17 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Spritmonitor integration, created from the Gladys JavaScript template.
+- First version of the Spritmonitor integration: one device per vehicle (average consumption, distance driven, fuel bought), read from the Spritmonitor cloud API.
+- `fueling_recorded` scene trigger, `refresh_vehicles` scene action and `vehicles_overview` dashboard widget.
+- "Test the connection" button in the Configuration screen.
+- Documentation and manifest texts in English, French, German and Spanish.
+
+### Changed
+
+- `@gladysassistant/integration-sdk` checked against the latest version (0.16.1).
+
+### Removed
+
+- The template demo devices, the Open-Meteo example, and their manifest entries, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-spritmonitor/commits/main
